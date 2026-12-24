@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Approach | On the Pulse</title>
+    <meta name="description" content="How On the Pulse works, including a mindful breathing exercise." />
+    <!-- Tailwindcss cdn -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Montserrat cdn -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- custom css file ( because posts sit one folder down) -->
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Breathing circle: 4s in, 2s hold, 4s out */
+      .breathing-stage {
+        height: 320px;
+      }
+      .breathing-circle {
+        width: 150px;
+        height: 150px;
+        border: 1px solid #6f8167;
+        border-radius: 50%;
+        animation: breathe 10s infinite ease-in-out paused;
+        will-change: transform;
+      }
+      .breathing-circle.is-running {
+        animation-play-state: running;
+      }
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        40%,
+        60% {
+          transform: scale(1.8);
+        }
+      }
+      /* Reduce Motion: fade the line instead of growing the circle */
+      @media (prefers-reduced-motion: reduce) {
+        .breathing-circle {
+          animation-name: breathe-fade;
+          border-width: 2px;
+        }
+        @keyframes breathe-fade {
+          0%,
+          100% {
+            opacity: 0.25;
+          }
+          40%,
+          60% {
+            opacity: 1;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body class="relative text-[#272E24]">
+    <!-- Navbar: same as the homepage, but links point back to index.html -->
+    <nav class="bg-white pt-[7px] sticky top-0 z-30">
+      <div
+        class="container mx-auto flex flex-wrap items-center justify-between items-center pr-2 sm:pr-0"
+      >
+        <a href="index.html">
+          <img
+            src="images/logo.svg"
+            alt="On the Pulse home"
+            class="max-w-[83px] sm:max-w-max"
+          />
+        </a>
+        <button
+          data-collapse-toggle="navbar-default"
+          type="button"
+          class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
+          aria-controls="navbar-default"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Open main menu</span>
+          <svg
+            class="w-8 h-8"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 17 14"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M1 1h15M1 7h15M1 13h15"
+            />
+          </svg>
+        </button>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+          <ul
+            id="navbar-list"
+            class="font-sans font-bold text-lg tracking-wide flex flex-col md:flex-row md:space-x-10 lg:space-x-20 p-8 md:p-0 space-y-8 md:space-y-0"
+          >
+            <li class="flex">
+              <a
+                href="index.html#what-we-do"
+                class="uppercase hover:underline underline-offset-4 mx-auto md:mx-auto"
+                >About</a
+              >
+            </li>
+            <li class="flex">
+              <a
+                href="index.html#services"
+                class="uppercase hover:underline underline-offset-4 mx-auto md:mx-auto"
+                >Projects</a
+              >
+            </li>
+            <li class="flex">
+              <a
+                href="approach.html"
+                class="uppercase underline underline-offset-4 mx-auto md:mx-auto"
+                aria-current="page"
+                >Approach</a
+              >
+            </li>
+            <li class="flex">
+              <a
+                href="blog.html"
+                class="uppercase hover:underline underline-offset-4 mx-auto md:mx-auto"
+                >Blog</a
+              >
+            </li>
+            <li class="flex">
+              <a
+                href="#footer"
+                class="uppercase hover:underline underline-offset-4 mx-auto md:mx-auto"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Approach -->
+    <main class="px-4 pt-10 md:pt-16 pb-20 md:pb-28">
+      <div class="max-w-4xl mx-auto">
+        <h1
+          class="uppercase text-center font-semibold text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
+        >
+          Approach
+        </h1>
+
+        <!-- Mindful breathing -->
+        <section
+          id="mindful-breathing"
+          class="mt-12 md:mt-20 bg-[#F5F5F5] px-6 py-10 md:p-16 text-center"
+          aria-labelledby="mindful-breathing-title"
+        >
+          <h2
+            id="mindful-breathing-title"
+            class="text-2xl md:text-3xl font-semibold"
+          >
+            Mindful breathing
+          </h2>
+          <p class="mt-4 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+            Take a minute to breathe.
+          </p>
+
+          <div class="breathing-stage flex items-center justify-center">
+            <div class="breathing-circle" aria-hidden="true"></div>
+          </div>
+
+          <p
+            id="breathing-text"
+            class="uppercase tracking-[0.15em] text-sm md:text-base font-semibold text-[#6F8167] min-h-[1.5em]"
+          >
+            Press start when you're ready
+          </p>
+
+          <button
+            id="breathing-toggle"
+            type="button"
+            class="mt-8 px-8 h-14 font-semibold text-white bg-[#CA6D55] hover:bg-[#b45d47] focus:outline-none focus:ring-4 focus:ring-[#CA6D55]/40"
+            aria-pressed="false"
+          >
+            Start
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer: same as the homepage, with  on the image path -->
+    <footer
+      id="footer"
+      class="bg-[#6F8167] pt-14 md:pt-32 pb-2 text-white text-center md:text-left"
+    >
+      <div class="container mx-auto flex flex-col md:flex-row">
+        <div class="first-col w-full md:w-5/12 2xl:w-4/12">
+          <p class="text-lg md:text-xl leading-loose md:leading-normal">
+            On the Pulse partners with social enterprises, businesses, and not
+            for profits.
+          </p>
+          <!-- Instagram -->
+          <div class="mt-10 md:mt-20 inline-flex mx-auto">
+            <img src="images/instagram-logo.svg" alt="Instagram" />
+            <a
+              href="https://www.instagram.com/onthepulse_consultancy/"
+              class="font-serif ml-2 my-auto hover:underline text-2xl"
+            >
+              @onthepulse
+            </a>
+          </div>
+
+          <!-- Email subscription -->
+          <div
+            id="mc_embed_shell"
+            class="mt-8 md:mt-12 text-black mx-4 md:mx-auto"
+          >
+            <div id="mc_embed_signup">
+              <form
+                action="https://gmail.us22.list-manage.com/subscribe/post?u=2e26b220adabb69b8e23e9d97&amp;id=b558d2dd25&amp;f_id=00facbe1f0"
+                method="post"
+                id="mc-embedded-subscribe-form"
+                name="mc-embedded-subscribe-form"
+                class="validate text-white"
+                target="_self"
+                novalidate=""
+              >
+                <div id="mc_embed_signup_scroll">
+                  <div class="mc-field-group flex">
+                    <label for="mce-EMAIL" class="sr-only">Email Address</label>
+                    <input
+                      type="email"
+                      name="EMAIL"
+                      class="required email text-[#272E24] h-16 my-auto px-4 w-full"
+                      id="mce-EMAIL"
+                      required=""
+                      value=""
+                      placeholder="Email Address"
+                      aria-label="Email Address"
+                    />
+                    <input
+                      type="submit"
+                      name="subscribe"
+                      id="mc-embedded-subscribe"
+                      class="justify-center ml-3 px-4 h-16 font-semibold text-white whitespace-nowrap bg-[#CA6D55] shadow-sm"
+                      value="Subscribe"
+                    />
+                  </div>
+                  <div id="mce-responses" class="clear foot">
+                    <div
+                      class="response"
+                      id="mce-error-response"
+                      style="display: none"
+                    ></div>
+                    <div
+                      class="response"
+                      id="mce-success-response"
+                      style="display: none"
+                    ></div>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    style="position: absolute; left: -5000px"
+                  >
+                    /* real people should not fill this in and expect good
+                    things - do not remove this or risk form bot signups */
+                    <input
+                      type="text"
+                      name="b_2e26b220adabb69b8e23e9d97_b558d2dd25"
+                      tabindex="-1"
+                      value=""
+                    />
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <p
+          class="w-full md:w-5/12 2xl:w-4/12 ml-auto text-lg md:text-xl leading-loose md:leading-normal pt-8 md:pt-0 px-4 md:px-0"
+        >
+          A dedicated consultancy in research, communications and impact
+          reporting, driven by a fervent desire to enhance business strategy,
+          acumen and reporting. From assessing messaging effectiveness to
+          evaluating digital presence, leveraging storytelling, and providing
+          valuable insights and strategic recommendations to reach
+          organisational goals.
+        </p>
+      </div>
+
+      <p class="uppercase font-serif text-center mt-14 md:mt-32 text-sm">
+        © 2024, On the Pulse
+      </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // Toggle the mobile menu
+      document
+        .querySelector('[data-collapse-toggle="navbar-default"]')
+        .addEventListener("click", function () {
+          document.getElementById("navbar-default").classList.toggle("hidden");
+        });
+      // Breathing circle: the words follow the animation's own clock,
+      // so they stay in step after pausing and resuming
+      const circle = document.querySelector(".breathing-circle");
+      const breathingText = document.getElementById("breathing-text");
+      const toggle = document.getElementById("breathing-toggle");
+      const CYCLE = 10000;
+      const phases = [
+        { until: 4000, label: "Breathe in" },
+        { until: 6000, label: "Hold" },
+        { until: 10000, label: "Breathe out" },
+      ];
+      let frame;
+
+      function updateText() {
+        const animation = circle.getAnimations()[0];
+        const elapsed = animation ? animation.currentTime % CYCLE : 0;
+        const phase = phases.find((p) => elapsed < p.until);
+        if (breathingText.textContent !== phase.label) {
+          breathingText.textContent = phase.label;
+        }
+        frame = requestAnimationFrame(updateText);
+      }
+
+      toggle.addEventListener("click", () => {
+        const running = circle.classList.toggle("is-running");
+        toggle.textContent = running ? "Pause" : "Start";
+        toggle.setAttribute("aria-pressed", String(running));
+        if (running) {
+          updateText();
+        } else {
+          cancelAnimationFrame(frame);
+          breathingText.textContent = "Paused";
+        }
+      });
+    </script>
+  </body>
+</html>
